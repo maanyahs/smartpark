@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark — Find Perfect Parking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing-body">
+
+  <!-- Navbar -->
+  <nav class="landing-nav">
+    <div class="nav-logo">🅿 SmartPark</div>
+    <div class="nav-links">
+      <a href="/login">Login</a>
+      <a href="/register" class="nav-cta">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🚗 Smart Parking Finder</div>
+      <h1 class="hero-title">Find Perfect<br><span class="hero-highlight">Parking Spots</span><br>Near You</h1>
+      <p class="hero-sub">Real-time availability, instant booking, and community-shared spots — all in one place.</p>
+
+      <!-- Search bar -->
+      <div class="hero-search">
+        <div class="search-icon">📍</div>
+        <input type="text" id="hero-search-input" placeholder="Search by area, street, or landmark..." />
+        <button class="search-btn" onclick="heroSearch()">Search</button>
+      </div>
+
+      <div class="hero-tags">
+        <span class="hero-tag" onclick="quickSearch('MG Road')">📍 MG Road</span>
+        <span class="hero-tag" onclick="quickSearch('Koramangala')">📍 Koramangala</span>
+        <span class="hero-tag" onclick="quickSearch('Indiranagar')">📍 Indiranagar</span>
+        <span class="hero-tag" onclick="quickSearch('Whitefield')">📍 Whitefield</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="parking-preview">
+        <div class="preview-header">
+          <span>🅿 Available Near You</span>
+          <span class="preview-live">● Live</span>
+        </div>
+        <div class="preview-card">
+          <div class="preview-lot-name">Teal Plaza Parking</div>
+          <div class="preview-lot-addr">123 Downtown Street</div>
+          <div class="preview-row">
+            <span class="preview-price">$5/hr</span>
+            <span class="preview-avail">🟢 12 slots free</span>
+          </div>
+          <div class="preview-bar"><div class="preview-fill" style="width:60%"></div></div>
+        </div>
+        <div class="preview-card preview-card-2">
+          <div class="preview-lot-name">Coral Heights Garage</div>
+          <div class="preview-lot-addr">456 Uptown Avenue</div>
+          <div class="preview-row">
+            <span class="preview-price">$7.50/hr</span>
+            <span class="preview-avail">🟡 3 slots free</span>
+          </div>
+          <div class="preview-bar"><div class="preview-fill" style="width:20%;background:#FFA500"></div></div>
+        </div>
+        <div class="preview-card preview-card-3">
+          <div class="preview-lot-name">Metro Central Garage</div>
+          <div class="preview-lot-addr">789 Central Boulevard</div>
+          <div class="preview-row">
+            <span class="preview-price">$4/hr</span>
+            <span class="preview-avail">🟢 28 slots free</span>
+          </div>
+          <div class="preview-bar"><div class="preview-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-section">
+    <h2 class="features-title">Why SmartPark?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time Availability</h3>
+        <p>See live slot counts update as people book and leave.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Community Spots</h3>
+        <p>Drivers share parking spots they know — helping everyone find space.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Cost Calculator</h3>
+        <p>Know exactly what you'll pay before confirming your booking.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📍</div>
+        <h3>Find My Car</h3>
+        <p>Never forget where you parked — see your exact slot on a map.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to park smarter?</h2>
+    <p>Join thousands of drivers saving time every day.</p>
+    <a href="/register" class="btn btn-teal" style="display:inline-block;text-decoration:none;padding:14px 40px;font-size:16px">Create Free Account</a>
+    <a href="/login" class="btn btn-outline" style="display:inline-block;text-decoration:none;padding:14px 40px;font-size:16px;margin-left:12px">Login</a>
+  </section>
+
+  <footer class="landing-footer">
+    <p>© 2025 SmartPark · Built with ❤️ for drivers everywhere</p>
+  </footer>
+
+  <script>
+    function heroSearch() {
+      const q = document.getElementById('hero-search-input').value.trim();
+      if (q) window.location.href = `/login?search=${encodeURIComponent(q)}`;
+      else window.location.href = '/login';
+    }
+    function quickSearch(area) {
+      document.getElementById('hero-search-input').value = area;
+    }
+    document.getElementById('hero-search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') heroSearch();
+    });
+  </script>
+</body>
+</html>

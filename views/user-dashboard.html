@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPark — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-logo">🅿 SmartPark</div>
+      <div class="topbar-right">
+        <span id="welcome-name">Welcome!</span>
+        <button class="btn btn-outline-sm" onclick="location.href='/auth/logout'">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <!-- Active booking panel -->
+    <div id="active-panel" class="active-booking-panel hidden">
+      <div class="active-header">
+        <div>
+          <div class="active-label">Active Booking</div>
+          <div class="active-slot" id="active-slot-num">—</div>
+          <div class="active-lot" id="active-lot-name">—</div>
+        </div>
+        <div class="timer-block">
+          <div class="timer-label">Remaining</div>
+          <div class="timer-display" id="timer-display">00:00:00</div>
+          <div class="parked-ago" id="parked-ago">—</div>
+        </div>
+      </div>
+      <div class="active-times">
+        <div><span class="time-label">Arrive after</span><span class="time-val" id="arrive-time">—</span></div>
+        <div><span class="time-label">Exit before</span><span class="time-val" id="exit-time">—</span></div>
+        <div><span class="time-label">Vehicle</span><span class="time-val" id="vehicle-num">—</span></div>
+      </div>
+      <div class="active-actions">
+        <button class="btn btn-teal" onclick="showFindMyCar()">📍 Find My Car</button>
+        <button class="btn btn-coral" id="end-session-btn">Stop Session</button>
+      </div>
+    </div>
+
+    <!-- Search + filters -->
+    <div class="dashboard-search-row">
+      <div class="dash-search-wrap">
+        <span class="dash-search-icon">🔍</span>
+        <input type="text" id="dash-search" placeholder="Search by lot name or area..." oninput="filterLots()" />
+      </div>
+      <button class="btn btn-teal" onclick="openAddSpotModal()" style="white-space:nowrap">+ Add Spot</button>
+    </div>
+
+    <div class="section-header" style="margin-top:16px">
+      <h2>Nearby Parking</h2>
+      <div class="pill-group">
+        <span class="pill active" onclick="filterType('Car', this)">🚗 Car</span>
+        <span class="pill" onclick="filterType('Bike', this)">🏍 Bike</span>
+        <span class="pill" onclick="filterType('Truck', this)">🚛 Truck</span>
+        <span class="pill" onclick="filterType('Scooter', this)">🛵 Scooter</span>
+      </div>
+    </div>
+
+    <div id="lots-grid" class="lots-grid"></div>
+  </div>
+
+  <!-- Book Modal -->
+  <div id="book-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3 id="book-modal-title">Book a Slot</h3>
+      <div class="form-group">
+        <label>Vehicle Number</label>
+        <input type="text" id="vehicle-input" placeholder="e.g. KA01AB1234">
+      </div>
+      <div class="form-group">
+        <label>Duration (hours)</label>
+        <select id="duration-input" onchange="updateCostCalc()">
+          <option value="1">1 hour</option>
+          <option value="2" selected>2 hours</option>
+          <option value="3">3 hours</option>
+          <option value="4">4 hours</option>
+          <option value="6">6 hours</option>
+        </select>
+      </div>
+      <!-- Cost Calculator -->
+      <div class="cost-calc-box">
+        <div class="cost-row"><span>Rate</span><span id="cost-rate">—</span></div>
+        <div class="cost-row"><span>Duration</span><span id="cost-duration">—</span></div>
+        <div class="cost-row cost-total"><span>Total Cost</span><span id="cost-total">—</span></div>
+      </div>
+      <div id="book-error" class="error-msg hidden"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-teal" style="flex:1" onclick="confirmBook()">Confirm Book</button>
+        <button class="btn btn-outline" style="flex:1" onclick="closeModal('book-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find My Car Modal -->
+  <div id="car-modal" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width:520px">
+      <h3>📍 Find My Car</h3>
+      <div class="find-car-info">
+        <div class="find-slot-big" id="find-slot-big">—</div>
+        <div id="find-lot-info" style="color:#888;font-size:14px;margin-bottom:12px;">—</div>
+        <div class="parked-badge" id="find-parked-ago">Parked — mins ago</div>
+      </div>
+      <div class="parking-map-label">Parking layout — your slot is highlighted in teal</div>
+      <div id="parking-grid" class="parking-grid"></div>
+      <button class="btn btn-teal btn-full" style="margin-top:16px" onclick="closeModal('car-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Add Spot Modal -->
+  <div id="add-spot-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>🤝 Share a Parking Spot</h3>
+      <p style="font-size:13px;color:#888;margin-bottom:18px">Know a great parking spot? Share it with the community!</p>
+      <div class="form-group">
+        <label>Spot Name</label>
+        <input type="text" id="spot-name" placeholder="e.g. Koramangala Street Parking">
+      </div>
+      <div class="form-group">
+        <label>Address / Location</label>
+        <input type="text" id="spot-address" placeholder="e.g. 80 Feet Road, Koramangala">
+      </div>
+      <div class="form-group">
+        <label>Approx. Number of Slots</label>
+        <input type="number" id="spot-slots" placeholder="e.g. 10" min="1">
+      </div>
+      <div class="form-group">
+        <label>Price per Hour ($)</label>
+        <input type="number" id="spot-price" placeholder="e.g. 3.00" step="0.5" min="0">
+      </div>
+      <div id="spot-error" class="error-msg hidden"></div>
+      <div id="spot-success" class="success-msg hidden"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="btn btn-teal" style="flex:1" onclick="submitSpot()">Submit Spot</button>
+        <button class="btn btn-outline" style="flex:1" onclick="closeModal('add-spot-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
